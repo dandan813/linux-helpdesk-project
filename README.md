@@ -15,7 +15,7 @@ Users: Jdoe, Jsmith
 Name: Jane Doe, John Smith
 Groups: sales, helpdesk
 
-![Users and groups](ticket-project-screenshots/01-users-groups.png)
+![Users and groups](ticket%20project%20screenshots/users%26groups.png)
 
 ### 2. Folders and permissions
 | Folder | Permissions | Who can use it |
@@ -24,7 +24,7 @@ Groups: sales, helpdesk
 | `/srv/helpdesk/closed` | `770 root:helpdesk` | Help desk only
 | `/srv/sales` | `770 root:sales` | Sales team only
 
-![Folder permissions](ticket-project-screenshots/02-folderpermissions.png)
+![Folder permissions](ticket%20project%20screenshots/folderpermissions.png)
 
 ### 3. The ticket scripts
 - **[`newticket`](scripts/newticket)**: any employee can run it. It creates a ticket file with a
@@ -33,8 +33,8 @@ Groups: sales, helpdesk
   It opens the ticket in vim with the notes headings already added, and moves the ticket to
   `closed` when the status is changed to CLOSED.
 
-![Script permissions](ticket-project-screenshots/03-scriptpermissions.png)
-![Employee submitting a ticket](ticket-project-screenshots/04-employee-ticket.png)
+![Script permissions](ticket%20project%20screenshots/scriptpermissions.png)
+![Employee submitting a ticket](ticket%20project%20screenshots/employee-ticket.png)
 
 ## Tickets I solved
 I broke things on purpose, reported them as an employee, then troubleshot and fixed them
@@ -48,7 +48,9 @@ as the technician.
 | 4 | Server running out of space | 2 GB old backup file | Found with `df -h`, `du -sh`, `find -size` and deleted it |
 | 5 | "I can't connect to the server" | Firewall rule for SSH removed | Found with `ufw status`, restored with `ufw allow OpenSSH` |
 
-Example of a closed ticket ![Closed ticket](ticket-project-screenshots/07-ticket-example.png)
+![Test ticket](ticket%20project%20screenshots/test-ticket.png)
+
+Example of a closed ticket ![Closed tickets](ticket%20project%20screenshots/tickets-showcase.png)
 
 ## Problems I ran into
 - After adding myself to the helpdesk group, I still got "Permission denied". I learned that
