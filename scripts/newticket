@@ -1,0 +1,21 @@
+#!/bin/bash
+# newticket - report a problem to the help desk
+# Usage: newticket describe your problem here
+
+if [ -z "$1" ]; then
+    echo "Usage: newticket describe your problem"
+    exit 1
+fi
+
+id=$(date +%Y%m%d-%H%M%S)
+file=/srv/helpdesk/open/$id.txt
+
+echo "Ticket:  $id"     >  "$file"
+echo "From:    $USER"   >> "$file"
+echo "Date:    $(date)" >> "$file"
+echo "Problem: $*"      >> "$file"
+echo "Status:  OPEN"    >> "$file"
+
+chmod 666 "$file"   # for now anyone can edit it - fixed in Lesson 4
+
+echo "Ticket $id created. The help desk will contact you."
