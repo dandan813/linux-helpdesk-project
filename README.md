@@ -48,7 +48,7 @@ as the technician.
 | 4 | Server running out of space | 2 GB old backup file | Found with `df -h`, `du -sh`, `find -size` and deleted it |
 | 5 | "I can't connect to the server" | Firewall rule for SSH removed | Found with `ufw status`, restored with `ufw allow OpenSSH` |
 
-![Test ticket](ticket%20project%20screenshots/test-ticket.png)
+Example of a ticket ![Test ticket](ticket%20project%20screenshots/test-ticket.png)
 
 Example of a closed ticket ![Closed tickets](ticket%20project%20screenshots/tickets-showcase.png)
 
