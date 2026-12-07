@@ -1,0 +1,53 @@
+#!/bin/bash
+# closeticket - add notes to a ticket and close it
+# Usage: closeticket TICKET-NUMBER (or just the start of it)
+
+open_dir=/srv/helpdesk/open
+closed_dir=/srv/helpdesk/closed
+
+if [ -z "$1" ]; then
+    echo "Usage: closeticket TICKET-NUMBER"
+    echo "Open tickets:"
+    ls "$open_dir"
+    exit 1
+fi
+
+id=$(basename "$1" .txt)
+file="$open_dir/$id.txt"
+
+# Not an exact match? Look for tickets that START with what was typed
+if [ ! -f "$file" ]; then
+    matches=$(ls "$open_dir" | grep "^$id")
+    count=$(ls "$open_dir" | grep -c "^$id")
+
+    if [ "$count" -eq 1 ]; then
+        file="$open_dir/$matches"
+        id=$(basename "$file" .txt)
+    elif [ "$count" -gt 1 ]; then
+        echo "More than one open ticket starts with $id:"
+        echo "$matches"
+        echo "Type more of the number."
+        exit 1
+    else
+        echo "No open ticket starts with $id"
+        exit 1
+    fi
+fi
+
+# Add the notes headings the first time a ticket is worked on
+if ! grep -q "^Checked:" "$file"; then
+    echo "Checked:    " >> "$file"
+    echo "Cause:      " >> "$file"
+    echo "Fix:        " >> "$file"
+    echo "Prevention: " >> "$file"
+    echo "Tech:       $USER" >> "$file"
+fi
+
+vim "$file"
+
+if grep -q "^Status: *CLOSED" "$file"; then
+    mv "$file" "$closed_dir/"
+    echo "Ticket $id closed and moved to $closed_dir"
+else
+    echo "Ticket $id is still OPEN. Change Status to CLOSED to close it."
+fi
