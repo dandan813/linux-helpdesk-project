@@ -1,10 +1,10 @@
-# linux-helpdesk-project
+# Linux Helpdesk & Bash Ticketing System
 A helpdesk project on an Ubuntu server including: groups, users, permissions and a bash ticketing system i built from scratch
 
 Employees report their problems with a command, and the helpdesk staff work to close the tickets.
 Access to everything is controlled with linux users, groups, and permissions
 
-lab setup
+Lab setup
 - Ubuntu Server 26.04 LTS in virtualbox
 - Managed from windows terminal over SSH
 
